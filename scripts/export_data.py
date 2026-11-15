@@ -37,7 +37,7 @@ POINT_COLS = [
 
 # ★ pk347（§8.2 第 1 件）：publishable 的**唯一来源** = 三桶归属（logs/pk343_adv/n3_records.jsonl）。
 #   禁止用 evidence_grade 推断：grade 是「抽取质量」，不是「归属唯一性」（pk347 契约 §0.1）。
-PUB_SOURCE = ROOT / "logs" / "pk343_adv" / "n3_records.jsonl"
+PUB_SOURCE = ROOT / "logs" / "pk348_adv" / "publish_levels_final_full.csv"
 
 # ★ pk347（§8.2 第 4 件）：/v1 三端点用静态 JSON 实现（静态站架构，不引入 serverless）
 V1 = ROOT / "web" / "public" / "v1"
@@ -81,19 +81,21 @@ def load_publishable() -> dict:
         return {}
     out = {}
     skipped = 0
-    with open(PUB_SOURCE, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                skipped += 1
-                continue
-            r = json.loads(line)
+    import csv as _csv
+
+    with open(PUB_SOURCE, encoding="utf-8", newline="") as fh:
+        for r in _csv.DictReader(fh):
             db_id = r.get("db_id")
-            if db_id is None:
+            lvl = (r.get("publish_level") or "").strip()
+            if not db_id or not lvl:
                 skipped += 1
                 continue
-            out[int(db_id)] = (r.get("bucket") == "attributed")
-    print(f"  publishable 源：{PUB_SOURCE.name} → {len(out):,} 行映射（跳过 {skipped}）")
+            # P1 = 唯一药 ∧ 有原文（可发布）；P2/P3 = 不得用于定量引用
+            out[int(db_id)] = (lvl == "P1")
+    print(
+        f"  publishable 源：{PUB_SOURCE.name} → {len(out):,} 行映射"
+        f"（P1={sum(1 for v in out.values() if v):,}；跳过 {skipped}）"
+    )
     return out
 
 
@@ -105,7 +107,7 @@ def build_v1(meta: dict, pts: list, sizes: dict) -> dict:
     n_unknown = len(pts) - n_pub - n_unpub
     fields_note = {
         "publishable": (
-            "true = 该点在三桶归属里为 attributed（唯一药 ∧ 非类别级 ∧ 非 DF 键）；"
+            "true = 该点分级为 P1（唯一药 ∧ 有原文；源 logs/pk348_adv/publish_levels_final_full.csv）；"
             "false = 归属不唯一（多药 / 无论文记录 / 类别级 / DF 键），仅供浏览，不得用于定量引用；"
             "null = 本机缺归属源，判据未施加"
         ),
