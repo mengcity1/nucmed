@@ -26,18 +26,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Guard — 公网版必须是示例数据
+      - name: Guard — 发布版不得开放批量下载
         run: |
           set -e
           test -f site/index.html
-          test -f site/data/meta.json
           python3 - <<'PY'
           import json
+          d = json.load(open('site/v1/downloads.json', encoding='utf-8'))
+          files = d.get('files') or []
+          assert not files, f'批量下载未关闭：仍有 {len(files)} 个文件'
+          assert d.get('downloads_enabled') is False, 'downloads_enabled 必须为 false'
           m = json.load(open('site/data/meta.json', encoding='utf-8'))
-          assert m.get('demo') is True, 'meta.demo != true ⇒ 拒绝发布（公网版必须是示例数据）'
-          n = m['counts']['biodist']
-          assert n <= 100, f'示例数据条数异常：{n}（疑似误发全量）'
-          print(f'guard ok · demo · biodist={n} · drugs={m["counts"]["drugs"]}')
+          print(f"guard ok · 批量下载已关闭 · biodist={m['counts']['biodist']}")
           PY
 
       - uses: actions/configure-pages@v5

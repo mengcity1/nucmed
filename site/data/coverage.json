@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-03T20:55:33+0800",
+  "db": {
+    "sha16": "EB6D0370A5A76EBA",
+    "bytes": 385187840
+  },
+  "db_counts": {
+    "biodist_point": 7790,
+    "biodist_table": 1371,
+    "dosimetry": 534,
+    "drug": 5162,
+    "lit_doc": 71838
+  },
+  "coverage": {
+    "points_total": 7790,
+    "points_four_elements": 4435,
+    "points_dose_usable": 78,
+    "tables_with_dose": 40,
+    "points_orphan": 571,
+    "points_orphan_complete": 0
+  },
+  "field_fill": {
+    "table_species": 1124,
+    "table_route": 1256,
+    "table_method": 269,
+    "table_model_type": 152,
+    "table_n_animals": 14,
+    "table_caption": 1371,
+    "point_raw_text": 7269,
+    "point_doc_pmid": 7724,
+    "point_species": 6616,
+    "point_route": 6371,
+    "point_time": 6144
+  },
+  "oa": {
+    "unknown": 71554,
+    "open": 165,
+    "closed": 119,
+    "total": 71838
+  },
+  "pool": {
+    "biodistribution": 1999,
+    "dosimetry": 1687,
+    "source": "PubMed ESearch (tiab) · 2026-11-30"
+  },
+  "export_layer": {
+    "version": "data-v2026-12-03",
+    "db_sha16": "eb6d0370a5a76eba",
+    "db_bytes": 385187840,
+    "generated_at": "2026-12-03T20:55:26+08:00",
+    "counts": {
+      "biodist": 7790,
+      "drugs": 5162,
+      "tables": 1371,
+      "refs": 751,
+      "publishable": 2531
+    },
+    "files": {
+      "biodist.json": 2476407,
+      "dosimetry.json": 204664,
+      "drug_refs.json": 103611,
+      "drugs.json": 1731999,
+      "props.json": 8257927,
+      "props_agg.json": 8205,
+      "raw.json": 2187583,
+      "refs.json": 171425,
+      "refs_all.json": 978976,
+      "stats.json": 6147,
+      "tables.json": 90534
+    },
+    "publishable_source": "logs/pk343_adv/n3_records.jsonl"
+  },
+  "roadmap": {
+    "note": "②级推算：池 1,999 篇 · 1.70 表/篇 · 4.56 点/表",
+    "tiers": [
+      {
+        "id": "T1",
+        "name": "结构修补",
+        "tables": 1301,
+        "points": 5928,
+        "dose_usable": 78,
+        "how": "571 孤儿点挂表/补字段"
+      },
+      {
+        "id": "T2",
+        "name": "全文工程",
+        "tables": "2000-2500",
+        "points": "9000-12000",
+        "dose_usable": "800-1500",
+        "how": "OA 普查 → 核心层 500-800 篇 → 抽取 → 人核"
+      },
+      {
+        "id": "T3",
+        "name": "天花板",
+        "tables": "~3400",
+        "points": "~15500",
+        "dose_usable": "2000-2500",
+        "how": "全池吃完"
+      }
+    ]
+  },
+  "state": {
+    "label": "在建",
+    "qa_open": false,
+    "qa_note": "四态问答界面未开放：12-04 十问演练通过后才允许开发"
+  },
+  "gaps": {
+    "time_missing": 1646,
+    "route_missing": 1419,
+    "species_missing": 1174,
+    "tables_without_dose": 1331
+  }
+}
