@@ -50,6 +50,39 @@
     </noscript>
     <script type="module" crossorigin src="/nucmed/assets/index-CRydvjEc.js"></script>
     <link rel="stylesheet" crossorigin href="/nucmed/assets/index-DRI1HKWn.css">
+    <!-- 访问统计（运行时开关，2026-12-03）
+         为什么不在构建期写死：GitHub Pages 不提供访问日志，站点此前零统计；
+         装成"读 /analytics.json"后，改配置**不需要重新构建**，未配置时零请求。
+         支持两家（provider）：
+           umami        → {"provider":"umami","id":"<website-id>"}          （面板免费，API 付费）
+           goatcounter  → {"provider":"goatcounter","code":"<你的站点code>"} （面板+API 均免费）
+    -->
+    <script>
+      (function () {
+        try {
+          var cfgUrl = new URL("analytics.json", document.baseURI).href;
+          fetch(cfgUrl, { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (c) {
+              if (!c || !c.enabled) return;
+              var s = document.createElement("script");
+              s.defer = true;
+              if (c.provider === "goatcounter") {
+                if (!c.code) return;
+                s.src = c.src || "https://gc.zgo.at/count.js";
+                s.setAttribute("data-goatcounter",
+                  "https://" + c.code + ".goatcounter.com/count");
+              } else {
+                if (!c.id) return;
+                s.src = c.src || "https://cloud.umami.is/script.js";
+                s.setAttribute("data-website-id", c.id);
+              }
+              document.head.appendChild(s);
+            })
+            .catch(function () { /* 未配置或网络失败：静默，不影响页面 */ });
+        } catch (e) { /* 老浏览器忽略 */ }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
