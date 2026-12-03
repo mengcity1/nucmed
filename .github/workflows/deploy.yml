@@ -26,16 +26,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Guard — site/ 不得含数据或脚本
+      - name: Guard — 公网版必须是示例数据
         run: |
           set -e
-          echo "发布目录内容："
-          find site -type f | sort
-          if find site \( -name "*.json" -o -name "*.js" -o -name "*.ts" -o -name "*.db" \) | grep -q .; then
-            echo "::error::site/ 中出现数据或脚本文件，拒绝发布"
-            exit 1
-          fi
           test -f site/index.html
+          test -f site/data/meta.json
+          python3 - <<'PY'
+          import json
+          m = json.load(open('site/data/meta.json', encoding='utf-8'))
+          assert m.get('demo') is True, 'meta.demo != true ⇒ 拒绝发布（公网版必须是示例数据）'
+          n = m['counts']['biodist']
+          assert n <= 100, f'示例数据条数异常：{n}（疑似误发全量）'
+          print(f'guard ok · demo · biodist={n} · drugs={m["counts"]["drugs"]}')
+          PY
 
       - uses: actions/configure-pages@v5
 

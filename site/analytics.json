@@ -1,0 +1,10 @@
+{
+  "_comment": "访问统计配置。GitHub Pages 无访问日志，故用前端统计脚本；运行时读取，改这里无需重新构建。",
+  "_provider_umami": "面板免费、API 付费。{\"provider\":\"umami\",\"enabled\":true,\"id\":\"<website-id>\"}",
+  "_provider_goatcounter": "面板与 API 均免费（/api/v0 + Bearer token）。{\"provider\":\"goatcounter\",\"enabled\":true,\"code\":\"<站点code>\"}",
+  "provider": "umami",
+  "enabled": true,
+  "id": "f26b5e9f-7841-4845-b83e-8bcc3995ab74",
+  "code": "",
+  "src": ""
+}

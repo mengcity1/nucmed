@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  站点地图（2026-12-02 建）。
+  口径：
+  · 只列**稳定公开页**（/ · /drug · /atlas · /drill · /about · /status）。
+  · 不列 /drug/:id（数千条明细，由 /drug 页内检索到达；逐条列出只会让 sitemap 膨胀且高频变动）。
+  · 不列 /lab/*（内部对照页）。
+  · <loc> 前缀当前指向 GitHub Pages 的正式地址；换自有域名时**只改前缀**（与 public/robots.txt 的 Sitemap 行同步）。
+  · <lastmod> 为数据/页面口径实际变更日，不是发布日。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/drug</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/atlas</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/drill</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/status</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mengcity1.github.io/nucmed/about</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
