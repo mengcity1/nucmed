@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
+# 2026-12-08：数据文件不鼓励搜索引擎索引（站点可正常浏览，但避免 JSON 被爬取建档）
+Disallow: /data/
+
 # 2026-12-02：站点地图（当前正式地址 = GitHub Pages；若换自有域名，改这一行 + public/sitemap.xml 的 <loc> 前缀）
 Sitemap: https://mengcity1.github.io/nucmed/sitemap.xml
