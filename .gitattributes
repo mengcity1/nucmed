@@ -1,0 +1,3 @@
+# 2026-12-08：产物统一用 LF —— Windows 上 robocopy/构建产出 CRLF 的内容，
+# 与远端（API 提交的 LF）会产生"假差异"（robots.txt 曾出现 8 行全红但内容一致）。
+site/** text eol=lf

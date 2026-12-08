@@ -2,5 +2,7 @@
 # 其余(src/ public/ 数据/图片/备份) 一律忽略，防误提交
 /*
 !/.gitignore
+!/.gitattributes
+
 !/site/
 !/.github/
